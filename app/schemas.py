@@ -32,3 +32,7 @@ class FlagResponse(BaseModel):
     enabled : bool
     rollout_percent : int
     model_config = ConfigDict(from_attributes = True)
+
+class EvaluateResponse(BaseModel):
+    enabled : bool
+    
