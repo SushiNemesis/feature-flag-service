@@ -25,3 +25,10 @@ def client():
     yield TestClient(app)
     Base.metadata.drop_all(bind=test_engine)
     app.dependency_overrides.clear()
+
+@pytest.fixture
+def auth_headers(client):
+    client.post("/register",json={"username":"testuser","password":"testpass123"})
+    response = client.post("/login",data = {"username":"testuser","password":"testpass123"})
+    token = response.json()["access_token"]
+    return {"Authorization":"Bearer "+token}
