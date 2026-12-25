@@ -4,12 +4,13 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from app.main import app
-from app.database import get_db, Base
+from app.database import Base, get_db
+from app.config import SIGNUP_CODE
 
 TEST_DATABASE_URL = "sqlite:///./test.db"
 
-test_engine = create_engine(TEST_DATABASE_URL,connect_args={"check_same_thread":False})
-TestingSessionLocal = sessionmaker(autocommit = False,autoflush=False, bind=test_engine)
+test_engine = create_engine(TEST_DATABASE_URL, connect_args={"check_same_thread": False})
+TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
 
 def override_get_db():
     db = TestingSessionLocal()
@@ -28,7 +29,7 @@ def client():
 
 @pytest.fixture
 def auth_headers(client):
-    client.post("/register",json={"username":"testuser","password":"testpass123"})
-    response = client.post("/login",data = {"username":"testuser","password":"testpass123"})
+    client.post("/register", json={"username": "testuser", "password": "testpass123", "signup_code": SIGNUP_CODE})
+    response = client.post("/login", data={"username": "testuser", "password": "testpass123"})
     token = response.json()["access_token"]
-    return {"Authorization":"Bearer "+token}
+    return {"Authorization": "Bearer " + token}

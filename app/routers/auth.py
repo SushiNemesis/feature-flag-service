@@ -5,12 +5,18 @@ from app.models import User
 from app.schemas import UserCreate, UserResponse, Token
 from app.security import hash_password, verify_password, create_access_token, get_current_user
 from fastapi.security import OAuth2PasswordRequestForm
+from app.config import SIGNUP_CODE
 
 
 router = APIRouter()
 
 @router.post("/register",response_model = UserResponse,status_code= 201)
 def register(user :UserCreate,db:Session = Depends(get_db)):
+    if user.signup_code != SIGNUP_CODE:
+        raise HTTPException(
+            status_code = 403,
+            detail = "Invalid signup code"
+        )
     existing = db.query(User).filter(User.username == user.username).first()
     if existing:
         raise HTTPException(
