@@ -1,13 +1,10 @@
 from fastapi import FastAPI, Depends
 from sqlalchemy import text
-from app.database import get_db, Base, engine
+from app.database import get_db
 from sqlalchemy.orm import Session
 from app.routers import auth
 from app import models
 from app.routers import flags, evaluate
-
-
-Base.metadata.create_all(bind = engine)
 
 app = FastAPI()
 
