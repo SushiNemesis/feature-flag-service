@@ -42,7 +42,7 @@ If a flag is switched off, everyone gets `false`, whatever the percentage is.
 Ask whether user `42` should see the `new_checkout` feature:
 
 ```bash
-curl "https://YOUR-SERVICE.onrender.com/evaluate?flag=new_checkout&user_id=42"
+curl "https://feature-flag-service-ixko.onrender.com/docs"
 ```
 
 ```json
